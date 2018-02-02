@@ -2,36 +2,37 @@
 # .net core 安装
 
 安装官网：https://www.microsoft.com/net/learn/get-started/linuxcentos <br/>
-1.前奏 要开始安装.NET，您需要注册Microsoft签名密钥并添加Microsoft产品提要。这只需要每台机器一次。
+## 1.前奏 
+要开始安装.NET，您需要注册Microsoft签名密钥并添加Microsoft产品提要。这只需要每台机器一次。
 打开命令提示符并运行以下命令
 
 **sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc** <br/>
 
 **sudo sh -c 'echo -e "[packages-microsoft-com-prod]\nname=packages-microsoft-com-prod \nbaseurl= https://packages.microsoft.com/yumrepos/microsoft-rhel7.3-prod\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/dotnetdev.repo'**
 
-2.安装.NET SDK <br/>
+## 2.安装.NET SDK <br/>
 
 sudo yum update <br/>
 sudo yum install libunwind libicu <br/>
 sudo yum install dotnet-sdk-2.1.4 <br/>
 
-3. 本地发布程序 通过ftp 提交到服务器
+## 3. 本地发布程序 通过ftp 提交到服务器
 
-4. 运行
+## 4. 运行
 dotnet WebMvcCore.dll
 
 # 配置Nginx
-1.安装
+## 1.安装
 curl -o  nginx.rpm http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0.el7.ngx.noarch.rpm <br>
 rpm -ivh nginx.rpm<br>
 yum install nginx<br>
 
-2.
+## 2.
 输入：systemctl start nginx 来启动nginx。<br>
 
 输入：systemctl enable nginx 来设置nginx的开机启动（linux宕机、重启会自动运行nginx不需要连上去输入命令）。<br>
 
-3. 配置防火墙
+## 3. 配置防火墙
 例如 查询9200端口是否打开 <br>
 命令如下： firewall-cmd    --query-port=6379/tcp <br>
 返回yes 表示打开fire <br>
@@ -39,6 +40,23 @@ yum install nginx<br>
 命令如下：firewall-cmd   --add-port=6379/tcp <br>
 返回success表示打开成功 <br>
 
+## 4.配置nginx对ASP.NET Core应用的转发<br>
+
+
+修改 /etc/nginx/conf.d/default.conf 文件。<br>
+
+将文件内容替换为<br>
+server {
+    listen 80;
+    location / {
+        proxy_pass http://localhost:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection keep-alive;
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
 
 
 
