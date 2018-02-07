@@ -1,10 +1,10 @@
-## 安装docker
+## 安装docker <br>
 
 sudo yum install -y docker <br>
 
-## 获取镜像
+## 获取镜像 <br>
 
-docker pull Name[:TAG] 
+docker pull Name[:TAG]  <br>
 
 ### 例子： <br>
 sudo docker pull ubuntu  简写 <br>
